@@ -1,0 +1,195 @@
+/* ── Scene wrapper (road + rails + side panels) ── */
+.scene {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 100vh;
+  height: 100svh;
+}
+
+/* ── Speed-blur side panels ── */
+.sidePanel {
+  position: relative;
+  width: clamp(60px, 10vw, 140px);
+  overflow: hidden;
+  background: linear-gradient(180deg, #08080f 0%, #0d0520 50%, #08080f 100%);
+  flex-shrink: 0;
+}
+.sidePanelLeft  { mask-image: linear-gradient(to right,  transparent 0%, black 100%); }
+.sidePanelRight { mask-image: linear-gradient(to left,   transparent 0%, black 100%); }
+
+.speedLine {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,245,255,0.45), rgba(168,85,247,0.35), transparent);
+  filter: blur(0.5px);
+  animation: streakDown 0.14s linear infinite;
+}
+
+@keyframes streakDown {
+  from { transform: translateY(-20px) scaleX(1);   opacity: 0; }
+  25%  { opacity: 1; }
+  to   { transform: translateY(100vh) scaleX(0.6); opacity: 0; }
+}
+
+/* ── Guardrail ── */
+.rail {
+  position: relative;
+  width: clamp(8px, 1.2vw, 14px);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.railBeam {
+  width: 4px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    180deg,
+    #2a2a4e 0px,  #2a2a4e 18px,
+    #111128 18px, #111128 22px
+  );
+  animation: scrollRail 0.08s linear infinite;
+  border-radius: 2px;
+}
+
+@keyframes scrollRail {
+  from { background-position: 0 0;  }
+  to   { background-position: 0 22px; }
+}
+
+.railGlow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(0, 245, 255, 0.2) 40%,
+    rgba(168, 85, 247, 0.15) 70%,
+    transparent 100%
+  );
+  animation: glowShift 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowShift {
+  from { opacity: 0.6; }
+  to   { opacity: 1;   }
+}
+
+/* ── Road surface ── */
+.road {
+  position: relative;
+  width: var(--road-width);
+  flex-shrink: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0c0c1e;
+  /* neon highway bloom underneath */
+  box-shadow:
+    inset 0 0 80px 10px rgba(0,245,255,0.04),
+    inset 0 0 200px 40px rgba(100,40,200,0.05);
+}
+
+/* Asphalt texture + depth sweep */
+.asphalt {
+  position: absolute;
+  inset: 0;
+  background:
+    /* depth-sweep vanishing point — moves fast, creates speed illusion */
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px, transparent 22px,
+      rgba(0,245,255,0.025) 22px, rgba(0,245,255,0.025) 24px
+    ),
+    /* coarser grain */
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px, transparent 78px,
+      rgba(255,255,255,0.018) 78px, rgba(255,255,255,0.018) 80px
+    );
+  animation: scrollAsphalt 0.07s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes scrollAsphalt {
+  from { transform: translateY(0); }
+  to   { transform: translateY(24px); }
+}
+
+/* Depth-vanishing overlay — separate layer, different speed for parallax */
+.road::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px, transparent 95px,
+    rgba(255,255,255,0.014) 95px, rgba(255,255,255,0.014) 98px
+  );
+  animation: scrollDepth 0.13s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes scrollDepth {
+  from { transform: translateY(0); }
+  to   { transform: translateY(98px); }
+}
+
+/* ── Lanes ── */
+.lane {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(180deg, #0d0d22 0%, #0e0e26 100%);
+  z-index: 1;
+}
+
+/* ── Regular dashed divider — neon cyan ── */
+.divider {
+  width: 3px;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(0,245,255,0.7) 0px,  rgba(0,245,255,0.7) 26px,
+    transparent 26px, transparent 50px
+  );
+  box-shadow: 0 0 6px 1px rgba(0,245,255,0.35);
+  animation: scrollDivider 0.07s linear infinite;
+  z-index: 2;
+}
+
+/* ── Center yellow/amber divider ── */
+.dividerCenter {
+  width: 4px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255,200,40,0.9) 0px,  rgba(255,200,40,0.9) 26px,
+    transparent 26px, transparent 50px
+  );
+  box-shadow: 0 0 8px 2px rgba(255,180,0,0.45);
+}
+
+@keyframes scrollDivider {
+  from { background-position: 0 0; }
+  to   { background-position: 0 50px; }
+}
+
+/* ── Road-edge neon lines ── */
+.edgeLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: rgba(0, 245, 255, 0.75);
+  box-shadow:
+    0 0 6px 1px rgba(0,245,255,0.6),
+    0 0 18px 3px rgba(0,245,255,0.25);
+  z-index: 3;
+}
+.edgeLeft  { left:  0; }
+.edgeRight { right: 0; }

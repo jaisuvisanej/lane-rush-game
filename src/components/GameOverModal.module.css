@@ -1,0 +1,211 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(28px, 5vh, 48px) clamp(32px, 6vw, 64px);
+  border-radius: 24px;
+  background: rgba(12, 8, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(168, 85, 247, 0.18),
+    0 0 60px rgba(168, 85, 247, 0.15),
+    0 24px 80px rgba(0, 0, 0, 0.6);
+  animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  min-width: clamp(260px, 35vw, 380px);
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(32px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Decorative spinning ring behind the card */
+.ring {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 85, 247, 0.18);
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  animation: spinRing 8s linear infinite;
+}
+
+@keyframes spinRing {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* ── GAME OVER text ── */
+.label {
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: 5px;
+  background: linear-gradient(135deg, #ff4d4d 0%, #f72585 50%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0 16px rgba(247, 37, 133, 0.5));
+  animation: pulseLbl 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulseLbl {
+  from { filter: drop-shadow(0 0 10px rgba(247,37,133,0.4)); }
+  to   { filter: drop-shadow(0 0 24px rgba(247,37,133,0.8)); }
+}
+
+/* ── Score block ── */
+.scoreBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.scoreLabel {
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.35);
+  font-weight: 600;
+}
+
+.scoreValue {
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #00f5ff;
+  text-shadow: 0 0 24px rgba(0, 245, 255, 0.7), 0 0 60px rgba(0, 245, 255, 0.3);
+  letter-spacing: -2px;
+}
+
+.scoreUnit {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: rgba(0, 245, 255, 0.5);
+  font-weight: 600;
+  margin-top: -4px;
+}
+
+/* ── Divider ── */
+.divider {
+  width: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+}
+
+/* ── Hint ── */
+.hint {
+  font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+  color: rgba(255, 255, 255, 0.28);
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* ── Restart button ── */
+.restartBtn {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(0, 245, 255, 0.5);
+  background: linear-gradient(135deg, rgba(0,245,255,0.12) 0%, rgba(168,85,247,0.12) 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  outline: none;
+}
+
+.restartBtn:hover,
+.restartBtn:focus {
+  transform: scale(1.04);
+  background: linear-gradient(135deg, rgba(0,245,255,0.22) 0%, rgba(168,85,247,0.22) 100%);
+  box-shadow: 0 0 28px rgba(0, 245, 255, 0.3), 0 0 60px rgba(168, 85, 247, 0.15);
+}
+
+.restartBtn:active {
+  transform: scale(0.97);
+}
+
+.restartIcon {
+  font-size: 1.2em;
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+.restartBtn:hover .restartIcon {
+  transform: rotate(-180deg);
+}
+
+/* ── High score row ── */
+.highScoreBlock {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.highScoreLabel {
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: rgba(255, 215, 0, 0.5);
+  font-weight: 700;
+}
+
+.highScoreValue {
+  font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+  font-weight: 800;
+  color: #ffd700;
+  text-shadow: 0 0 14px rgba(255, 215, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.2);
+  letter-spacing: -1px;
+}
+
+/* ── NEW BEST badge ── */
+.newBestBadge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  padding: 4px 14px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, rgba(255,215,0,0.18) 0%, rgba(255,165,0,0.18) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  color: #ffd700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+  animation: pulseBest 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulseBest {
+  from { box-shadow: 0 0 6px rgba(255,215,0,0.2); }
+  to   { box-shadow: 0 0 18px rgba(255,215,0,0.55); }
+}

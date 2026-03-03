@@ -1,0 +1,9 @@
+.canvas {
+  position: absolute;
+  /* Centred on the player car slot; sized large enough to contain the burst */
+  width: 320px;
+  height: 320px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10;
+}
